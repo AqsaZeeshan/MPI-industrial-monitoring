@@ -1,0 +1,24 @@
+# Compiled programs
+cluster/*
+!cluster/.gitkeep
+
+# Generated datasets
+data/features.csv
+data/labels.csv
+data/ai4i_dataset.zip
+
+# Generated results
+outputs/*
+plots/*
+
+# macOS files
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Temporary files
+*.tmp
