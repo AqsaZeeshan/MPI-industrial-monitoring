@@ -1,15 +1,16 @@
 # Compiled programs
-cluster/*
-!cluster/.gitkeep
+bin/
+hello_mpi
+cluster/read_data_test
 
-# Generated datasets
+# Generated data (rebuilt by preprocess.py / run.sh)
 data/features.csv
 data/labels.csv
 data/ai4i_dataset.zip
+data/benchmark/
 
-# Generated results
-outputs/*
-plots/*
+# Generated run output (results.csv, plots/ and cluster/ logs ARE tracked)
+outputs/
 
 # macOS files
 .DS_Store
@@ -25,4 +26,4 @@ venv/
 
 # Local environment files
 /{{pkgetc}}/
-/hello_mpi
+.vscode/

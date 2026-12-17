@@ -1,14 +1,17 @@
 /*
- * kmeans_serial.c
+ * serial.c
  *
- * Serial K-means baseline for the industrial machine condition monitoring
+ * Serial K-means baseline (the ground truth for the correctness check) for the industrial machine condition monitoring
  * project. Reads the standardized features produced by scripts/preprocess.py,
  * clusters them with Lloyd's algorithm, and writes the cluster assignments
  * and final centroids to CSV files.
  *
- * Build:   make serial            (or: cc -O2 -std=c99 -o cluster/kmeans_serial src/kmeans_serial.c -lm)
- * Run:     ./cluster/kmeans_serial [features.csv] [K] [max_iter] [tolerance] [output_prefix]
- * Default: ./cluster/kmeans_serial data/features.csv 3 300 1e-6 outputs/serial
+ * Build:   make serial            (or: cc -O2 -std=c99 -o bin/serial src/serial.c -lm)
+ * Run:     ./bin/serial [features.csv] [K] [max_iter] [tolerance] [output_prefix]
+ * Default: ./bin/serial data/features.csv 3 300 1e-6 outputs/serial
+ *
+ * Writes <output_prefix>_centroids.csv and <output_prefix>_assignments.csv.
+ * src/parallel.c reads these two files to check its own result.
  *
  * Design choices (the MPI version should use the same ones so results match):
  *   - Distance:        squared Euclidean distance (no sqrt needed to find the nearest centroid).
@@ -18,7 +21,8 @@
  *                      centroid movement (squared) is below the tolerance, OR at max_iter.
  *   - Empty clusters:  an empty cluster's centroid is moved to the observation that is
  *                      farthest from its own centroid, so K clusters are always kept.
- *   - Timing:          only the clustering loop is timed (file I/O is reported separately).
+ *   - Timing:          only the clustering is timed; file reading and writing are
+ *                      reported separately, as the project brief requires.
  */
 
 #define _POSIX_C_SOURCE 200112L /* 200112L or later is needed for snprintf on macOS */
@@ -426,8 +430,8 @@ int main(int argc, char *argv[]) {
     ok = save_centroids(path, centroids, k, counts) == 0 && ok;
     if (ok) printf("Saved centroids to %s\n", path);
 
-    /* One machine-readable line, handy for benchmark scripts: grep '^RESULT' */
-    printf("\nRESULT,serial,n=%d,k=%d,iterations=%d,wcss=%.6f,time=%.6f\n", n, k, iter, wcss,
+    /* One machine-readable line for run.sh (grep '^TIMING'). */
+    printf("\nTIMING,serial,n=%d,k=%d,iterations=%d,wcss=%.6f,time=%.6f\n", n, k, iter, wcss,
            t_cluster);
 
     free(data);
