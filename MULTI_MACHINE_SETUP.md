@@ -9,6 +9,10 @@ you will use in the demo room.
 
 ---
 
+> **Your machines are Windows PCs?** Skip to
+> [Two Windows PCs (WSL2 Ubuntu)](#two-windows-pcs-wsl2-ubuntu) at the end. A Mac and a Windows PC
+> cannot be used together: Open MPI does not mix Apple Silicon (ARM) and Intel/AMD (x86) machines.
+
 ## 0. Choose the machines and the network
 
 - **Use the same kind of machine.** Two Apple Silicon Macs work best, or two Linux PCs.
@@ -192,3 +196,94 @@ line next to the single-machine ones. That run keeps the multi-machine rows.
 | `No such file or directory` for bin/parallel on a worker | The project is not at the same path on that worker, or `make` was not run there (step 1) |
 | Version or "unpack" errors | Open MPI versions differ between machines (step 0) |
 | Works at home but not at university | Client isolation on the university Wi-Fi: use a hotspot (step 0) |
+
+---
+
+## Two Windows PCs (WSL2 Ubuntu)
+
+Use this when the two machines are Windows laptops. Each PC runs Ubuntu inside WSL2, so the
+project runs on Linux + Open MPI exactly as the brief requires. Your single-machine results
+from the Mac stay as they are: this run only **adds** the multi-machine rows.
+
+**Needs Windows 11 (22H2 or newer)** on both PCs, for WSL "mirrored" networking. On Windows 10,
+boot both PCs from an **Ubuntu live USB** instead and start at step W4.
+
+**W1. Install Ubuntu in WSL** (PowerShell as Administrator, on both PCs, then restart):
+```powershell
+wsl --install -d Ubuntu-24.04
+```
+When Ubuntu opens, create a Linux user. **Use the same user name on both PCs** (for example
+`mpi`). That way the project path `/home/mpi/mpi-industrial-monitoring` is identical on both.
+
+**W2. Mirrored networking**, so Ubuntu uses the PC's real network address. In Windows, create
+the file `C:\Users\<you>\.wslconfig` containing:
+```
+[wsl2]
+networkingMode=mirrored
+```
+Then, in PowerShell, run `wsl --shutdown` and open Ubuntu again.
+
+**W3. Firewall** (PowerShell as Administrator, on both PCs). Allow incoming connections to WSL:
+```powershell
+Set-NetFirewallHyperVVMSetting -Name '{40E0AC32-46A5-438A-A0B2-2B479E8F2E90}' -DefaultInboundAction Allow
+```
+Also make sure the Wi-Fi network is set to **Private** in Windows settings, or turn Windows
+Defender Firewall off for the duration of the run, then turn it back on.
+
+**W4. Install the tools** (in Ubuntu, on both PCs):
+```bash
+sudo apt update
+sudo apt install -y build-essential openmpi-bin libopenmpi-dev openssh-server python3-venv git
+sudo service ssh start
+mpirun --version        # must be the same on both PCs (Ubuntu 24.04 gives 4.1.x)
+hostname -I             # this PC's IP address - write it down
+```
+
+**W5. Get the project** (in Ubuntu, on both PCs, at the same path):
+```bash
+cd ~
+git clone https://github.com/AqsaZeeshan/MPI-industrial-monitoring.git mpi-industrial-monitoring
+cd mpi-industrial-monitoring
+python3 scripts/preprocess.py      # makes data/features.csv and labels.csv
+make                               # builds bin/serial and bin/parallel
+```
+(Commit and push from the Mac first, so the clone has `run.sh` and the new code.)
+
+**W6. Passwordless SSH from PC 1 to PC 2** (in Ubuntu on PC 1):
+```bash
+ssh-keygen -t ed25519              # press Enter at every prompt
+ssh-copy-id mpi@<PC2-IP>
+ssh mpi@<PC2-IP> hostname          # must print PC 2's name without a password
+```
+
+**W7. Hostfile** on PC 1: copy `cluster/hostfile.example` to `cluster/hostfile`, then put PC 1's IP
+first and PC 2's IP second. Set `slots` to each PC's core count (in Windows, Task Manager → Performance → CPU
+shows "Cores").
+
+**W8. Smoke test, then the real run** (on PC 1, in the project folder). Replace `192.168.1.0/24` with your
+network (the first three numbers of the IPs, then `.0/24`):
+```bash
+mpirun --hostfile cluster/hostfile --map-by node -np 2 hostname        # two different names
+export MPIRUN_ARGS="--mca btl_tcp_if_include 192.168.1.0/24 --mca oob_tcp_if_include 192.168.1.0/24"
+./run.sh cluster cluster/hostfile
+```
+This saves `cluster/run_log_<date>_<time>.txt` and `outputs/raw_cluster.csv`. The serial
+baseline for these runs is measured on PC 1, so speedup compares like with like.
+
+**W9. Bring the results back to the Mac.** Copy these two files from PC 1 into the same places in the
+Mac project. Use a USB stick, email, or git (`git add -f outputs/raw_cluster.csv`):
+- `cluster/run_log_<date>_<time>.txt`
+- `outputs/raw_cluster.csv`
+
+Then, on the Mac:
+```bash
+source .venv/bin/activate
+python3 scripts/make_results.py --cores <your Mac core count>
+```
+`results.csv` and the plots now include the multi-machine rows (machines = 2). Those rows
+use PC 1's serial time, not the Mac's. In the report, state that the multi-machine experiment ran on
+two Windows PCs (CPU, cores, network) and that its speedup is measured against PC 1's serial time.
+
+Windows troubleshooting: if `ssh` or `mpirun` hangs, re-check W2 (mirrored mode) and W3 (firewall). If `hostname -I`
+shows a `172.x` address, mirrored mode is not active (`wsl --shutdown`, then check `.wslconfig`).
+Reference: [Microsoft: WSL networking](https://learn.microsoft.com/en-us/windows/wsl/networking).

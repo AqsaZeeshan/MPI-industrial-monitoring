@@ -86,13 +86,13 @@ params_for() {    # size -> "max_iter tolerance"
 RAW="outputs/raw_runs.csv"
 RAW_HEADER="size,procs,machines,rep,program,time,comp_avg,comp_max,comm_avg,comm_max,iterations,check,oversubscribed"
 
-run_serial() {    # size rep
-    local size=$1 rep=$2 data iter tol out line
+run_serial() {    # size rep [rawfile]
+    local size=$1 rep=$2 raw=${3:-$RAW} data iter tol out line
     data="$(dataset_for "$size")"; read -r iter tol <<<"$(params_for "$size")"
     out="$(./bin/serial "$data" $K "$iter" "$tol" "outputs/bench/serial_$size")"
     echo "$out" >> "outputs/logs/serial_$size.log"
     line="$(echo "$out" | grep '^TIMING')"
-    echo "$size,1,1,$rep,serial,$(field "$line" time),,,,,$(field "$line" iterations),,no" >> "$RAW"
+    echo "$size,1,1,$rep,serial,$(field "$line" time),,,,,$(field "$line" iterations),,no" >> "$raw"
     echo "  serial    n=$size rep=$rep time=$(field "$line" time)s"
 }
 
@@ -195,7 +195,6 @@ cluster_runs() {
     stamp="$(date +%Y%m%d_%H%M%S)"
     logfile="cluster/run_log_$stamp.txt"
     [ -f "$raw" ] || echo "$RAW_HEADER" > "$raw"
-    [ -f "$RAW" ] || echo "$RAW_HEADER" > "$RAW"
 
     {
         echo "Multi-machine run, $(date)"
@@ -212,8 +211,11 @@ cluster_runs() {
         done
 
         log "Timed runs across machines: n = $STRONG_SIZE, p = $CLUSTER_PROCS, $REPS runs each"
-        # Serial baseline on this machine (also the reference for the check).
-        for r in $(seq 1 "$REPS"); do run_serial "$STRONG_SIZE" "$r"; done
+        # Serial baseline on the launch machine (also the reference for the check).
+        # It goes into raw_cluster.csv, so the multi-machine speedup is always
+        # measured against the serial time of the same hardware - even if this
+        # file is later copied to a different computer.
+        for r in $(seq 1 "$REPS"); do run_serial "$STRONG_SIZE" "$r" "$raw"; done
         for p in $CLUSTER_PROCS; do
             for r in $(seq 1 "$REPS"); do run_parallel "$STRONG_SIZE" "$p" "$r" "$raw" "$hostfile"; done
         done

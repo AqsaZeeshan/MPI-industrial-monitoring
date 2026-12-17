@@ -38,7 +38,9 @@ def read_raw():
     for path in RAW_FILES:
         if os.path.exists(path):
             with open(path, newline="") as f:
-                rows.extend(csv.DictReader(f))
+                for r in csv.DictReader(f):
+                    r["source"] = "cluster" if "cluster" in path else "local"
+                    rows.append(r)
     return rows
 
 
@@ -60,13 +62,16 @@ def main():
     if not raw:
         raise SystemExit("No raw timings found - run ./run.sh first.")
 
+    # Serial baselines are kept per source file: a multi-machine run is compared
+    # with the serial time measured on ITS launch machine (raw_cluster.csv),
+    # single-machine runs with raw_runs.csv.
     serial_times = defaultdict(list)
     par = defaultdict(lambda: defaultdict(list))
     oversub = defaultdict(bool)
     for r in raw:
         size = int(r["size"])
         if r["program"] == "serial":
-            serial_times[size].append(r["time"])
+            serial_times[(r["source"], size)].append(r["time"])
         else:
             key = (size, int(r["procs"]), int(r["machines"]))
             for col in ("time", "comp_avg", "comp_max", "comm_avg", "comm_max"):
@@ -74,13 +79,14 @@ def main():
             par[key]["runs"].append(1)
             oversub[key] |= r.get("oversubscribed") == "yes"
 
-    t_serial = {s: med(v) for s, v in serial_times.items()}
+    t_serial = {key: med(v) for key, v in serial_times.items()}
 
     # ---------------- results.csv (exact columns required by the brief)
     table = []
     for (size, p, machines), cols in sorted(par.items(), key=lambda kv: (kv[0][2], kv[0][0], kv[0][1])):
         tp = med(cols["time"])
-        ts = t_serial.get(size)
+        source = "cluster" if machines > 1 else "local"
+        ts = t_serial.get((source, size)) or t_serial.get(("local", size))
         speedup = ts / tp if ts and tp else None
         eff = speedup / p if speedup else None
         table.append({
