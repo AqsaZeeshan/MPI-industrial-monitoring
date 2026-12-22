@@ -9,7 +9,7 @@ Kept separate from the Mac's `results.csv` and `plots/`, which stay as they are.
   on 4 physical cores (no `--oversubscribe`).
 - `raw_cluster.csv`: the two-PC run (`./run.sh cluster cluster/hostfile`) with worker
   `Arfah` (Intel Core i7-11850H, 8 cores / 16 threads), log
-  `cluster/run_log_20261222_182511.txt`.
+  `cluster/run_log_20261222_232205.txt`.
 - `results.csv`, `analysis.csv`, `plots/`: made from the two raw files with
   `python3 scripts/make_results.py --strong "10000 1000000" --weak-per-proc 250000 --cores 8`
   (copy both raw files into `outputs/` first).

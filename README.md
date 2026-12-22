@@ -12,7 +12,7 @@ AI4I 2020 Predictive Maintenance dataset. Problem 5 of the semester project.
 | Multi-machine run, worker PC (`Arfah`) | Intel Core i7-11850H | 8 cores / 16 threads | Windows 11 + WSL2 Ubuntu 26.04 | 5.0.10 |
 
 The multi-machine run used the two Windows PCs on the same home Wi-Fi, 4 slots each
-(`cluster/hostfile`). Its log is `cluster/run_log_20261222_182511.txt` and its raw timings
+(`cluster/hostfile`). Its log is `cluster/run_log_20261222_232205.txt` and its raw timings
 are `outputs/raw_cluster.csv`. Its speedup is measured against the launch PC's own serial
 time. Step-by-step setup for these two PCs: [TWO_PC_SETUP.md](TWO_PC_SETUP.md).
 The exact command used (on the launch PC, in `/opt/mpi-industrial-monitoring`):
