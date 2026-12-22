@@ -1,0 +1,265 @@
+Multi-machine run, Tue Dec 22 18:25:11 PKT 2026
+Launched from: DESKTOP-O344P93
+Hostfile (cluster/hostfile):
+192.168.0.111 slots=4
+192.168.0.113 slots=4
+--------------------------------------------------------------------------
+Sorry!  You were supposed to get help about:
+    version
+But I couldn't open the help file:
+    /usr/lib/x86_64-linux-gnu/pmix2/share/pmix/help-schizo-ompi.txt: No such file or directory
+    /usr/lib/x86_64-linux-gnu/prrte3/share/prte/help-schizo-ompi.txt: No such file or directory.
+Sorry!
+--------------------------------------------------------------------------
+mpirun: 
+
+
+==> Correctness check across machines (10,000 rows)
+MPI K-means
+  Processes:      2 on 2 machine(s)
+    rank 0 on DESKTOP-O344P93
+    rank 1 on Arfah
+  Input:          /opt/mpi-industrial-monitoring/data/features.csv
+  Observations:   10000
+  Features:       5
+  K:              3
+  Max iterations: 300
+  Tolerance:      1e-06
+
+Initial centroids (observation k*n/K):
+  C0:  -0.9524  -0.9474   0.0682   0.2822  -1.6960
+  C1:   0.7975   0.5355  -1.0920   0.9543   0.5035
+  C2:   0.6475   0.2659  -0.6960   1.1449   1.4304
+
+  Iteration   1:  10000 points changed, max centroid shift^2 = 2.096e+00
+  Iteration   2:   1168 points changed, max centroid shift^2 = 4.852e-02
+  Iteration   3:    434 points changed, max centroid shift^2 = 1.847e-02
+  Iteration   4:    409 points changed, max centroid shift^2 = 2.660e-02
+  Iteration   5:    450 points changed, max centroid shift^2 = 4.754e-02
+  Iteration   6:    541 points changed, max centroid shift^2 = 6.672e-02
+  Iteration   7:    524 points changed, max centroid shift^2 = 5.615e-02
+  Iteration   8:    554 points changed, max centroid shift^2 = 4.497e-02
+  Iteration   9:    547 points changed, max centroid shift^2 = 4.796e-02
+  Iteration  10:    501 points changed, max centroid shift^2 = 4.622e-02
+  Iteration  11:    458 points changed, max centroid shift^2 = 3.572e-02
+  Iteration  12:    429 points changed, max centroid shift^2 = 3.139e-02
+  Iteration  13:    398 points changed, max centroid shift^2 = 3.167e-02
+  Iteration  14:    309 points changed, max centroid shift^2 = 2.299e-02
+  Iteration  15:    256 points changed, max centroid shift^2 = 1.515e-02
+  Iteration  16:    209 points changed, max centroid shift^2 = 1.076e-02
+  Iteration  17:    142 points changed, max centroid shift^2 = 5.316e-03
+  Iteration  18:    107 points changed, max centroid shift^2 = 3.138e-03
+  Iteration  19:     69 points changed, max centroid shift^2 = 9.283e-04
+  Iteration  20:     45 points changed, max centroid shift^2 = 3.852e-04
+  Iteration  21:     30 points changed, max centroid shift^2 = 1.647e-04
+  Iteration  22:     18 points changed, max centroid shift^2 = 9.845e-05
+  Iteration  23:      8 points changed, max centroid shift^2 = 1.982e-05
+  Iteration  24:      9 points changed, max centroid shift^2 = 1.831e-05
+  Iteration  25:      4 points changed, max centroid shift^2 = 1.540e-06
+  Iteration  26:      6 points changed, max centroid shift^2 = 5.700e-06
+  Iteration  27:      4 points changed, max centroid shift^2 = 2.696e-06
+  Iteration  28:      2 points changed, max centroid shift^2 = 2.702e-06
+  Iteration  29:      4 points changed, max centroid shift^2 = 1.263e-05
+  Iteration  30:      2 points changed, max centroid shift^2 = 2.437e-06
+  Iteration  31:      6 points changed, max centroid shift^2 = 8.307e-06
+  Iteration  32:      4 points changed, max centroid shift^2 = 1.830e-06
+  Iteration  33:      4 points changed, max centroid shift^2 = 2.751e-06
+  Iteration  34:      1 points changed, max centroid shift^2 = 1.064e-06
+  Iteration  35:      2 points changed, max centroid shift^2 = 2.328e-06
+  Iteration  36:      1 points changed, max centroid shift^2 = 1.872e-07
+
+Converged after 36 iteration(s) (centroid shift below tolerance)
+WCSS: 28305.684504
+
+Final centroids (standardized units):
+  Cluster     Size   AirTemp  ProcTemp       RPM    Torque  ToolWear
+  0           2055    0.0579    0.0656    1.4410   -1.3451    0.0294
+  1           3931    0.8589    0.8360   -0.3850    0.3675    0.0372
+  2           4014   -0.8708   -0.8523   -0.3606    0.3288   -0.0515
+
+Timing:
+  Read data:  0.014022 s (rank 0, not included below)
+  Clustering: 0.369491 s (scatter + iterations + final pass + gather)
+    computation   per rank: avg 0.003520 s, max 0.004121 s (imbalance max/avg = 1.171)
+    communication per rank: avg 0.359143 s, max 0.364997 s
+
+Saved assignments to /opt/mpi-industrial-monitoring/outputs/parallel_assignments.csv
+Saved centroids to /opt/mpi-industrial-monitoring/outputs/parallel_centroids.csv
+
+Correctness check vs /opt/mpi-industrial-monitoring/outputs/serial: 3 centroids (max |diff| = 4.850e-11, tolerance 1e-06), 10000 labels compared, 0 differ
+RESULT: MATCH
+
+TIMING,parallel,procs=2,machines=2,n=10000,k=3,iterations=36,wcss=28305.684504,time=0.369491,comp_avg=0.003520,comp_max=0.004121,comm_avg=0.359143,comm_max=0.364997,check=MATCH
+MPI K-means
+  Processes:      4 on 2 machine(s)
+    rank 0 on DESKTOP-O344P93
+    rank 1 on Arfah
+    rank 2 on DESKTOP-O344P93
+    rank 3 on Arfah
+  Input:          /opt/mpi-industrial-monitoring/data/features.csv
+  Observations:   10000
+  Features:       5
+  K:              3
+  Max iterations: 300
+  Tolerance:      1e-06
+
+Initial centroids (observation k*n/K):
+  C0:  -0.9524  -0.9474   0.0682   0.2822  -1.6960
+  C1:   0.7975   0.5355  -1.0920   0.9543   0.5035
+  C2:   0.6475   0.2659  -0.6960   1.1449   1.4304
+
+  Iteration   1:  10000 points changed, max centroid shift^2 = 2.096e+00
+  Iteration   2:   1168 points changed, max centroid shift^2 = 4.852e-02
+  Iteration   3:    434 points changed, max centroid shift^2 = 1.847e-02
+  Iteration   4:    409 points changed, max centroid shift^2 = 2.660e-02
+  Iteration   5:    450 points changed, max centroid shift^2 = 4.754e-02
+  Iteration   6:    541 points changed, max centroid shift^2 = 6.672e-02
+  Iteration   7:    524 points changed, max centroid shift^2 = 5.615e-02
+  Iteration   8:    554 points changed, max centroid shift^2 = 4.497e-02
+  Iteration   9:    547 points changed, max centroid shift^2 = 4.796e-02
+  Iteration  10:    501 points changed, max centroid shift^2 = 4.622e-02
+  Iteration  11:    458 points changed, max centroid shift^2 = 3.572e-02
+  Iteration  12:    429 points changed, max centroid shift^2 = 3.139e-02
+  Iteration  13:    398 points changed, max centroid shift^2 = 3.167e-02
+  Iteration  14:    309 points changed, max centroid shift^2 = 2.299e-02
+  Iteration  15:    256 points changed, max centroid shift^2 = 1.515e-02
+  Iteration  16:    209 points changed, max centroid shift^2 = 1.076e-02
+  Iteration  17:    142 points changed, max centroid shift^2 = 5.316e-03
+  Iteration  18:    107 points changed, max centroid shift^2 = 3.138e-03
+  Iteration  19:     69 points changed, max centroid shift^2 = 9.283e-04
+  Iteration  20:     45 points changed, max centroid shift^2 = 3.852e-04
+  Iteration  21:     30 points changed, max centroid shift^2 = 1.647e-04
+  Iteration  22:     18 points changed, max centroid shift^2 = 9.845e-05
+  Iteration  23:      8 points changed, max centroid shift^2 = 1.982e-05
+  Iteration  24:      9 points changed, max centroid shift^2 = 1.831e-05
+  Iteration  25:      4 points changed, max centroid shift^2 = 1.540e-06
+  Iteration  26:      6 points changed, max centroid shift^2 = 5.700e-06
+  Iteration  27:      4 points changed, max centroid shift^2 = 2.696e-06
+  Iteration  28:      2 points changed, max centroid shift^2 = 2.702e-06
+  Iteration  29:      4 points changed, max centroid shift^2 = 1.263e-05
+  Iteration  30:      2 points changed, max centroid shift^2 = 2.437e-06
+  Iteration  31:      6 points changed, max centroid shift^2 = 8.307e-06
+  Iteration  32:      4 points changed, max centroid shift^2 = 1.830e-06
+  Iteration  33:      4 points changed, max centroid shift^2 = 2.751e-06
+  Iteration  34:      1 points changed, max centroid shift^2 = 1.064e-06
+  Iteration  35:      2 points changed, max centroid shift^2 = 2.328e-06
+  Iteration  36:      1 points changed, max centroid shift^2 = 1.872e-07
+
+Converged after 36 iteration(s) (centroid shift below tolerance)
+WCSS: 28305.684504
+
+Final centroids (standardized units):
+  Cluster     Size   AirTemp  ProcTemp       RPM    Torque  ToolWear
+  0           2055    0.0579    0.0656    1.4410   -1.3451    0.0294
+  1           3931    0.8589    0.8360   -0.3850    0.3675    0.0372
+  2           4014   -0.8708   -0.8523   -0.3606    0.3288   -0.0515
+
+Timing:
+  Read data:  0.013711 s (rank 0, not included below)
+  Clustering: 0.550603 s (scatter + iterations + final pass + gather)
+    computation   per rank: avg 0.002196 s, max 0.002733 s (imbalance max/avg = 1.244)
+    communication per rank: avg 0.541511 s, max 0.548807 s
+
+Saved assignments to /opt/mpi-industrial-monitoring/outputs/parallel_assignments.csv
+Saved centroids to /opt/mpi-industrial-monitoring/outputs/parallel_centroids.csv
+
+Correctness check vs /opt/mpi-industrial-monitoring/outputs/serial: 3 centroids (max |diff| = 4.850e-11, tolerance 1e-06), 10000 labels compared, 0 differ
+RESULT: MATCH
+
+TIMING,parallel,procs=4,machines=2,n=10000,k=3,iterations=36,wcss=28305.684504,time=0.550603,comp_avg=0.002196,comp_max=0.002733,comm_avg=0.541511,comm_max=0.548807,check=MATCH
+MPI K-means
+  Processes:      8 on 2 machine(s)
+    rank 0 on DESKTOP-O344P93
+    rank 1 on Arfah
+    rank 2 on DESKTOP-O344P93
+    rank 3 on Arfah
+    rank 4 on DESKTOP-O344P93
+    rank 5 on Arfah
+    rank 6 on DESKTOP-O344P93
+    rank 7 on Arfah
+  Input:          /opt/mpi-industrial-monitoring/data/features.csv
+  Observations:   10000
+  Features:       5
+  K:              3
+  Max iterations: 300
+  Tolerance:      1e-06
+
+Initial centroids (observation k*n/K):
+  C0:  -0.9524  -0.9474   0.0682   0.2822  -1.6960
+  C1:   0.7975   0.5355  -1.0920   0.9543   0.5035
+  C2:   0.6475   0.2659  -0.6960   1.1449   1.4304
+
+  Iteration   1:  10000 points changed, max centroid shift^2 = 2.096e+00
+  Iteration   2:   1168 points changed, max centroid shift^2 = 4.852e-02
+  Iteration   3:    434 points changed, max centroid shift^2 = 1.847e-02
+  Iteration   4:    409 points changed, max centroid shift^2 = 2.660e-02
+  Iteration   5:    450 points changed, max centroid shift^2 = 4.754e-02
+  Iteration   6:    541 points changed, max centroid shift^2 = 6.672e-02
+  Iteration   7:    524 points changed, max centroid shift^2 = 5.615e-02
+  Iteration   8:    554 points changed, max centroid shift^2 = 4.497e-02
+  Iteration   9:    547 points changed, max centroid shift^2 = 4.796e-02
+  Iteration  10:    501 points changed, max centroid shift^2 = 4.622e-02
+  Iteration  11:    458 points changed, max centroid shift^2 = 3.572e-02
+  Iteration  12:    429 points changed, max centroid shift^2 = 3.139e-02
+  Iteration  13:    398 points changed, max centroid shift^2 = 3.167e-02
+  Iteration  14:    309 points changed, max centroid shift^2 = 2.299e-02
+  Iteration  15:    256 points changed, max centroid shift^2 = 1.515e-02
+  Iteration  16:    209 points changed, max centroid shift^2 = 1.076e-02
+  Iteration  17:    142 points changed, max centroid shift^2 = 5.316e-03
+  Iteration  18:    107 points changed, max centroid shift^2 = 3.138e-03
+  Iteration  19:     69 points changed, max centroid shift^2 = 9.283e-04
+  Iteration  20:     45 points changed, max centroid shift^2 = 3.852e-04
+  Iteration  21:     30 points changed, max centroid shift^2 = 1.647e-04
+  Iteration  22:     18 points changed, max centroid shift^2 = 9.845e-05
+  Iteration  23:      8 points changed, max centroid shift^2 = 1.982e-05
+  Iteration  24:      9 points changed, max centroid shift^2 = 1.831e-05
+  Iteration  25:      4 points changed, max centroid shift^2 = 1.540e-06
+  Iteration  26:      6 points changed, max centroid shift^2 = 5.700e-06
+  Iteration  27:      4 points changed, max centroid shift^2 = 2.696e-06
+  Iteration  28:      2 points changed, max centroid shift^2 = 2.702e-06
+  Iteration  29:      4 points changed, max centroid shift^2 = 1.263e-05
+  Iteration  30:      2 points changed, max centroid shift^2 = 2.437e-06
+  Iteration  31:      6 points changed, max centroid shift^2 = 8.307e-06
+  Iteration  32:      4 points changed, max centroid shift^2 = 1.830e-06
+  Iteration  33:      4 points changed, max centroid shift^2 = 2.751e-06
+  Iteration  34:      1 points changed, max centroid shift^2 = 1.064e-06
+  Iteration  35:      2 points changed, max centroid shift^2 = 2.328e-06
+  Iteration  36:      1 points changed, max centroid shift^2 = 1.872e-07
+
+Converged after 36 iteration(s) (centroid shift below tolerance)
+WCSS: 28305.684504
+
+Final centroids (standardized units):
+  Cluster     Size   AirTemp  ProcTemp       RPM    Torque  ToolWear
+  0           2055    0.0579    0.0656    1.4410   -1.3451    0.0294
+  1           3931    0.8589    0.8360   -0.3850    0.3675    0.0372
+  2           4014   -0.8708   -0.8523   -0.3606    0.3288   -0.0515
+
+Timing:
+  Read data:  0.031225 s (rank 0, not included below)
+  Clustering: 0.668220 s (scatter + iterations + final pass + gather)
+    computation   per rank: avg 0.001792 s, max 0.002453 s (imbalance max/avg = 1.369)
+    communication per rank: avg 0.652969 s, max 0.666911 s
+
+Saved assignments to /opt/mpi-industrial-monitoring/outputs/parallel_assignments.csv
+Saved centroids to /opt/mpi-industrial-monitoring/outputs/parallel_centroids.csv
+
+Correctness check vs /opt/mpi-industrial-monitoring/outputs/serial: 3 centroids (max |diff| = 4.850e-11, tolerance 1e-06), 10000 labels compared, 0 differ
+RESULT: MATCH
+
+TIMING,parallel,procs=8,machines=2,n=10000,k=3,iterations=36,wcss=28305.684504,time=0.668220,comp_avg=0.001792,comp_max=0.002453,comm_avg=0.652969,comm_max=0.666911,check=MATCH
+
+==> Timed runs across machines: n = 1000000, p = 2 4 8, 3 runs each
+Wrote 1000000 rows to data/benchmark/features_1000000.csv
+  serial    n=1000000 rep=1 time=0.307530s
+  serial    n=1000000 rep=2 time=0.306260s
+  serial    n=1000000 rep=3 time=0.305967s
+  parallel  n=1000000 p=2 machines=2 rep=1 time=6.426295s  MATCH
+  parallel  n=1000000 p=2 machines=2 rep=2 time=7.351193s  MATCH
+  parallel  n=1000000 p=2 machines=2 rep=3 time=6.222290s  MATCH
+  parallel  n=1000000 p=4 machines=2 rep=1 time=7.240448s  MATCH
+  parallel  n=1000000 p=4 machines=2 rep=2 time=6.273593s  MATCH
+  parallel  n=1000000 p=4 machines=2 rep=3 time=5.562726s  MATCH
+  parallel  n=1000000 p=8 machines=2 rep=1 time=6.658224s  MATCH
+  parallel  n=1000000 p=8 machines=2 rep=2 time=7.219695s  MATCH
+  parallel  n=1000000 p=8 machines=2 rep=3 time=7.131867s  MATCH
