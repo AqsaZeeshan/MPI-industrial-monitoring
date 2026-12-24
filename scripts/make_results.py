@@ -7,18 +7,22 @@ Inputs:   outputs/raw_runs.csv      (single-machine runs, rewritten by ./run.sh)
 Outputs:  results.csv               size, procs, machines, time_serial, time_parallel,
                                     speedup, efficiency  (median of the repeated runs)
           outputs/analysis.csv      the same plus computation/communication split,
-                                    load imbalance, weak-scaling efficiency and the
-                                    Karp-Flatt serial fraction
+                                    load imbalance, weak-scaling efficiency, the
+                                    Karp-Flatt serial fraction and the parallel overhead
           plots/a_speedup_vs_processes.png
           plots/b_efficiency_vs_processes.png
           plots/c_strong_vs_weak_scaling.png
           plots/d_time_breakdown.png  (extra: computation vs communication)
+          plots/e_overhead.png        (extra: parallel overhead vs processes)
 
 Definitions:
   speedup    S = T_serial / T_parallel          (same dataset size)
   efficiency E = S / p                          (1.0 = perfect)
   weak-scaling efficiency  E_w = T_parallel(N0, 1) / T_parallel(p * N0, p)
   Karp-Flatt serial fraction  f = (1/S - 1/p) / (1 - 1/p)   -> Amdahl limit 1/f
+  parallel overhead  T_o = p * T_parallel - T_serial   (total time all p processes
+                     spend beyond the serial work: communication, waiting, idle
+                     cores, start-up); per process: T_parallel - T_serial / p
 
 results.csv and analysis.csv need only the standard library; the plots need
 matplotlib (python3 -m pip install matplotlib).
@@ -116,7 +120,8 @@ def main():
         w.writerow(["experiment", "size", "procs", "machines", "runs", "time_serial",
                     "time_parallel", "speedup", "efficiency", "weak_efficiency",
                     "comp_avg", "comp_max", "comm_avg", "comm_max", "comm_share",
-                    "load_imbalance", "karp_flatt_serial_fraction", "oversubscribed"])
+                    "load_imbalance", "karp_flatt_serial_fraction", "overhead_total",
+                    "overhead_per_proc", "overhead_share", "oversubscribed"])
         for t in table:
             p = t["procs"]
             kinds = []
@@ -135,11 +140,18 @@ def main():
             if t["speedup"] and p > 1:
                 kf = (1 / t["speedup"] - 1 / p) / (1 - 1 / p)
             t["weak_eff"], t["kf"], t["kinds"] = weak_eff, kf, kinds
+            ov_tot = ov_pp = ov_share = None
+            if t["time_serial"] and t["time_parallel"]:
+                ov_tot = p * t["time_parallel"] - t["time_serial"]
+                ov_pp = t["time_parallel"] - t["time_serial"] / p
+                ov_share = ov_pp / t["time_parallel"]
+            t["ov_tot"], t["ov_pp"], t["ov_share"] = ov_tot, ov_pp, ov_share
             w.writerow(["+".join(kinds) or "other", t["size"], p, t["machines"], t["runs"],
                         fmt(t["time_serial"]), fmt(t["time_parallel"]), fmt(t["speedup"], 4),
                         fmt(t["efficiency"], 4), fmt(weak_eff, 4), fmt(t["comp_avg"]),
                         fmt(t["comp_max"]), fmt(t["comm_avg"]), fmt(t["comm_max"]),
                         fmt(comm_share, 4), fmt(imbalance, 4), fmt(kf, 4),
+                        fmt(ov_tot), fmt(ov_pp), fmt(ov_share, 4),
                         "yes" if t["oversubscribed"] else "no"])
 
     # ---------------- console summary
@@ -220,6 +232,10 @@ def main():
         ax.plot(cp, [t["speedup"] for t in ct], "-s", color=series_colors[2], lw=2, ms=7,
                 label="n = {:,}, {} machines".format(big, ct[0]["machines"]))
     ax.set_xticks(all_p)
+    measured = [t["speedup"] for t in table if t["speedup"]]
+    if measured and max(all_p) > 2 * max(measured):
+        # Keep the measured curves readable: the ideal line runs off the top.
+        ax.set_ylim(0, max(3.0, 1.6 * max(measured)))
     finish(ax, fig, "plots/a_speedup_vs_processes.png", "(a) Speedup vs. processes (strong scaling)",
            "Speedup  T_serial / T_parallel")
 
@@ -272,6 +288,22 @@ def main():
         ax.grid(axis="x", visible=False)
         finish(ax, fig, "plots/d_time_breakdown.png",
                "(d) Where the time goes, n = {:,}".format(big), "Time per run (s)")
+
+    # (e) extra: parallel overhead T_o = p*T_p - T_s at the strong-scaling size
+    if ps:
+        fig, ax = plt.subplots(figsize=(7, 4.5))
+        ov = [t["ov_tot"] for t in ts]
+        ax.plot(ps, ov, "-o", color=series_colors[0], lw=2, ms=7,
+                label="n = {:,}: T_o = p·T_parallel − T_serial".format(big))
+        ax.axhline(0, color=ideal_color, lw=1)
+        for p_, v, t in zip(ps, ov, ts):
+            if t["oversubscribed"]:
+                ax.annotate("oversubscribed", (p_, v), textcoords="offset points", xytext=(0, 8),
+                            ha="center", fontsize=8, color=text2)
+        ax.set_xticks(ps)
+        finish(ax, fig, "plots/e_overhead.png",
+               "(e) Parallel overhead vs. processes, n = {:,}".format(big),
+               "Total overhead T_o (s)")
 
 
 if __name__ == "__main__":

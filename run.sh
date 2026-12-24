@@ -10,7 +10,8 @@
 #
 # Settings (override on the command line, e.g.  REPS=5 PROCS="1 2 4" ./run.sh):
 #   REPS           runs per configuration; the median is reported      (default 3)
-#   PROCS          process counts for the sweep                        (default "1 2 4 8")
+#   PROCS          process counts for the sweep                        (default "1 2 4 6 8 10 12 16")
+#   CHECK_PROCS    process counts for the correctness check            (default "1 2 3 4 8 10")
 #   STRONG_SIZE    fixed dataset size for strong scaling               (default 1000000)
 #   WEAK_PER_PROC  rows per process for weak scaling                   (default 250000)
 #   CLUSTER_PROCS  process counts for the multi-machine runs           (default "2 4 8")
@@ -26,7 +27,8 @@ cd "$(dirname "$0")"
 
 MODE="${1:-all}"
 REPS="${REPS:-3}"
-PROCS="${PROCS:-1 2 4 8}"
+PROCS="${PROCS:-1 2 4 6 8 10 12 16}"
+CHECK_PROCS="${CHECK_PROCS:-1 2 3 4 8 10}"
 STRONG_SIZE="${STRONG_SIZE:-1000000}"
 WEAK_PER_PROC="${WEAK_PER_PROC:-250000}"
 CLUSTER_PROCS="${CLUSTER_PROCS:-2 4 8}"
@@ -128,7 +130,7 @@ correctness() {
     log "Correctness check on the real dataset (10,000 rows): serial vs parallel"
     ./bin/serial data/features.csv $K $REAL_ITER $REAL_TOL outputs/serial > outputs/logs/correctness.txt
     local all_ok=1
-    for p in 1 2 3 4 8; do      # 3 checks an uneven split of the rows
+    for p in $CHECK_PROCS; do   # 3 checks an uneven split of the rows
         echo "---- p = $p" >> outputs/logs/correctness.txt
         # shellcheck disable=SC2086
         out="$(mpirun $(oversub_flag "$p") $MPIRUN_ARGS -np "$p" ./bin/parallel data/features.csv \

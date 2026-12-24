@@ -1,4 +1,4 @@
-experiment,size,procs,machines,runs,time_serial,time_parallel,speedup,efficiency,weak_efficiency,comp_avg,comp_max,comm_avg,comm_max,comm_share,load_imbalance,karp_flatt_serial_fraction,oversubscribed
-multi-machine,1000000,2,2,3,0.313220,8.511876,0.0368,0.0184,,0.127997,0.154170,8.112744,8.360894,0.9531,1.2045,53.3508,no
-multi-machine,1000000,4,2,3,0.313220,14.653819,0.0214,0.0053,,0.079543,0.086208,13.598710,14.566290,0.9280,1.0838,62.0459,no
-multi-machine,1000000,8,2,3,0.313220,13.483689,0.0232,0.0029,,0.066241,0.076799,12.811511,13.408615,0.9501,1.1594,49.0556,no
+experiment,size,procs,machines,runs,time_serial,time_parallel,speedup,efficiency,weak_efficiency,comp_avg,comp_max,comm_avg,comm_max,comm_share,load_imbalance,karp_flatt_serial_fraction,overhead_total,overhead_per_proc,overhead_share,oversubscribed
+multi-machine,1000000,2,2,3,0.313220,8.511876,0.0368,0.0184,,0.127997,0.154170,8.112744,8.360894,0.9531,1.2045,53.3508,16.710532,8.355266,0.9816,no
+multi-machine,1000000,4,2,3,0.313220,14.653819,0.0214,0.0053,,0.079543,0.086208,13.598710,14.566290,0.9280,1.0838,62.0459,58.302056,14.575514,0.9947,no
+multi-machine,1000000,8,2,3,0.313220,13.483689,0.0232,0.0029,,0.066241,0.076799,12.811511,13.408615,0.9501,1.1594,49.0556,107.556292,13.444536,0.9971,no

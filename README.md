@@ -55,7 +55,7 @@ program, `serial_prefix`: the serial output it checks itself against.
 `bin/parallel` reads the serial program's output (`<serial_prefix>_centroids.csv` and
 `_assignments.csv`) and compares it element by element: every centroid coordinate must
 be within 1e-6 and every one of the n cluster labels must be identical. It prints
-`RESULT: MATCH` or `RESULT: MISMATCH`. `./run.sh check` runs this for p = 1, 2, 3, 4 and 8.
+`RESULT: MATCH` or `RESULT: MISMATCH`. `./run.sh check` runs this for p = 1, 2, 3, 4, 8 and 10.
 p = 3 checks a split where the rows don't divide evenly.
 
 ## Timing method
@@ -66,16 +66,24 @@ p = 3 checks a split where the rows don't divide evenly.
 - Each configuration runs `REPS` times (default 3) and `results.csv` reports the median.
 - `parallel.c` also measures, per rank, time in computation and time inside MPI calls.
   These numbers go to `outputs/analysis.csv` and `plots/d_time_breakdown.png`.
-- `--oversubscribe` is added only when p is larger than the number of cores. Those runs
-  are marked in `outputs/raw_runs.csv` and noted under the plots.
+- `--oversubscribe` is added only when p is larger than the number of cores (hardware
+  threads). Those runs are marked in `outputs/raw_runs.csv` and noted under the plots. On
+  PC 1 (8 hardware threads) that is p = 10, 12 and 16; the Mac sweep (p <= 8, 10 cores)
+  needed none.
+- Parallel overhead is reported as T_o = p * T_parallel - T_serial (total), and
+  T_parallel - T_serial / p per process (`outputs/analysis.csv`, `plots/e_overhead.png`).
 
 ## Experiments
 
 | Experiment | Dataset size | p |
 |---|---|---|
-| Strong scaling | 10,000 (real data) and 1,000,000 (fixed) | 1, 2, 4, 8 |
-| Weak scaling | 250,000 rows per process: 250k, 500k, 1M, 2M | 1, 2, 4, 8 |
+| Strong scaling | 10,000 (real data) and 1,000,000 (fixed) | 1, 2, 4, 6, 8, 10, 12, 16 |
+| Weak scaling | 250,000 rows per process: 250k up to 4M | 1, 2, 4, 6, 8, 10, 12, 16 |
 | Multi-machine | 1,000,000 | 2, 4, 8 across the PCs in the hostfile |
+
+The sweep goes past the number of cores on purpose, to show where the speedup stops.
+On PC 1 it peaks at p = 8 (its hardware threads) and drops from p = 10 on (`results_pc/`).
+The Mac's `results.csv` and `plots/` come from an earlier sweep with p = 1, 2, 4, 8.
 
 The real dataset has only 10,000 rows. The larger datasets are made by
 `scripts/generate_data.py`: it resamples the real standardized rows and adds small
@@ -89,11 +97,12 @@ The real 10,000 rows use the normal stopping rule (tolerance 1e-6, at most 300 i
 | File | Contents |
 |---|---|
 | `results.csv` | size, procs, machines, time_serial, time_parallel, speedup, efficiency (efficiency = speedup / p, 1.0 = perfect) |
-| `outputs/analysis.csv` | communication share, load imbalance (max/avg computation time), weak-scaling efficiency, Karp-Flatt serial fraction (for Amdahl) |
+| `outputs/analysis.csv` | communication share, load imbalance (max/avg computation time), weak-scaling efficiency, Karp-Flatt serial fraction (for Amdahl), parallel overhead (total, per process, share) |
 | `plots/a_speedup_vs_processes.png` | (a) speedup vs. processes |
 | `plots/b_efficiency_vs_processes.png` | (b) efficiency vs. processes |
 | `plots/c_strong_vs_weak_scaling.png` | (c) strong vs. weak scaling efficiency |
 | `plots/d_time_breakdown.png` | extra: computation vs. communication time |
+| `plots/e_overhead.png` | extra: parallel overhead vs. processes |
 | `outputs/logs/correctness.txt` | full output of the correctness check |
 | `cluster/run_log_*.txt` | multi-machine run logs (hostfile, rank-to-host placement, RESULT, timings) |
 
