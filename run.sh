@@ -188,7 +188,7 @@ results() {
 cluster_runs() {
     local hostfile="${1:-}"
     if [ -z "$hostfile" ] || [ ! -f "$hostfile" ]; then
-        echo "Usage: ./run.sh cluster cluster/hostfile   (see MULTI_MACHINE_SETUP.md)"
+        echo "Usage: ./run.sh cluster cluster/hostfile   (see cluster/SETUP.md)"
         exit 1
     fi
     local stamp logfile raw="outputs/raw_cluster.csv"

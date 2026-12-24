@@ -2,8 +2,7 @@
 
 PC 1 is the **launch machine**: `./run.sh cluster` is typed there. PC 2
 is the **worker**. Both use Ubuntu inside WSL2, so it is Linux + Open MPI as the brief
-requires. This follows `MULTI_MACHINE_SETUP.md` ("Two Windows PCs"), with the versions
-pinned to what PC 1 has.
+requires. The versions are pinned to what PC 1 has.
 
 ## What PC 2 needs installed (versions must match PC 1)
 
@@ -13,7 +12,7 @@ pinned to what PC 1 has.
 | WSL | 2 (any recent version; PC 1 has 3.0.5) | `wsl --version` |
 | Ubuntu in WSL | **26.04 LTS** (the plain `Ubuntu` package) | `grep VERSION= /etc/os-release` |
 | Open MPI | **5.0.x** (PC 1 has 5.0.10, from Ubuntu 26.04) | `mpirun --version` |
-| gcc, make, git, python3 | whatever Ubuntu 26.04 installs | |
+| gcc, git, python3 | whatever Ubuntu 26.04 installs | |
 | openssh-server | whatever Ubuntu 26.04 installs | `systemctl is-active ssh` |
 
 Do **not** install `Ubuntu-24.04`: it ships Open MPI 4.1, which can't talk to 5.0.
@@ -60,7 +59,7 @@ sudo mkdir -p /opt/mpi-industrial-monitoring
 sudo chown $USER:$USER /opt/mpi-industrial-monitoring
 git clone https://github.com/AqsaZeeshan/MPI-industrial-monitoring.git /opt/mpi-industrial-monitoring
 cd /opt/mpi-industrial-monitoring
-make
+./run.sh check          # builds bin/serial and bin/parallel, must print RESULT: MATCH
 ```
 
 **F6. Let PC 1 log in without a password** (in Ubuntu). Paste PC 1's public key

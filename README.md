@@ -13,8 +13,8 @@ AI4I 2020 Predictive Maintenance dataset. Problem 5 of the semester project.
 
 The multi-machine run used the two Windows PCs on the same home Wi-Fi, 4 slots each
 (`cluster/hostfile`). Its log is `cluster/run_log_20261222_232205.txt` and its raw timings
-are `outputs/raw_cluster.csv`. Its speedup is measured against the launch PC's own serial
-time. Step-by-step setup for these two PCs: [TWO_PC_SETUP.md](TWO_PC_SETUP.md).
+are `cluster/raw_cluster.csv`. Its speedup is measured against the launch PC's own serial
+time. Step-by-step setup for these two PCs: [cluster/SETUP.md](cluster/SETUP.md). Everything from this run is in `cluster/` (see [cluster/README.md](cluster/README.md)).
 The exact command used (on the launch PC, in `/opt/mpi-industrial-monitoring`):
 
 ```bash
@@ -31,7 +31,7 @@ matplotlib (`python3 -m pip install matplotlib`).
 ./run.sh            # everything: build, correctness check, strong + weak scaling sweep,
                     # results.csv and plots/  (about 1-2 minutes)
 ./run.sh check      # build + correctness check only (use this in the live demo)
-./run.sh cluster cluster/hostfile    # multi-machine run, see MULTI_MACHINE_SETUP.md
+./run.sh cluster cluster/hostfile    # multi-machine run, see cluster/SETUP.md
 ```
 
 Settings can be changed on the command line, for example `REPS=5 PROCS="1 2 4" ./run.sh`.
@@ -40,7 +40,9 @@ See the top of `run.sh` for the full list.
 Running the programs by hand:
 
 ```bash
-make                                           # builds bin/serial and bin/parallel
+mkdir -p bin
+cc    -O2 -std=c99 -o bin/serial   src/serial.c   -lm     # or just ./run.sh check
+mpicc -O2 -std=c99 -o bin/parallel src/parallel.c -lm
 ./bin/serial   data/features.csv 3 300 1e-6 outputs/serial
 mpirun -np 4 ./bin/parallel data/features.csv 3 300 1e-6 outputs/parallel outputs/serial
 ```
@@ -97,7 +99,7 @@ The real 10,000 rows use the normal stopping rule (tolerance 1e-6, at most 300 i
 
 ## Multi-machine run
 
-Full steps are in [MULTI_MACHINE_SETUP.md](MULTI_MACHINE_SETUP.md). The short version:
+Full steps are in [cluster/SETUP.md](cluster/SETUP.md). The short version:
 
 ```bash
 cp cluster/hostfile.example cluster/hostfile      # put in your machines' IPs
@@ -114,5 +116,8 @@ run.sh                  one-command build + check + sweep + results + plots
 scripts/preprocess.py   AI4I CSV -> data/features.csv, data/labels.csv
 scripts/generate_data.py   larger benchmark datasets
 scripts/make_results.py    raw timings -> results.csv, analysis.csv, plots
-cluster/                hostfile and multi-machine logs
+results.csv, plots/     single-machine results (Mac), plus the 3 two-PC rows in results.csv
+results_pc/             single-machine results from PC 1
+cluster/                the two-PC run: hostfile, log, raw and summary timings, SETUP.md
+report.pdf              the report
 ```
