@@ -1,7 +1,7 @@
 # Multi-machine run (two PCs)
 
 Everything from the two-PC run is in this folder, separate from the single-machine
-results (`results.csv` and `plots/` from the Mac, `results_pc/` from PC 1).
+results of PC 1 (`results.csv`, `plots/` and `results_pc/`).
 
 | File | What it is |
 |---|---|

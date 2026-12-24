@@ -7,9 +7,8 @@ AI4I 2020 Predictive Maintenance dataset. Problem 5 of the semester project.
 
 | Machine | CPU | Cores | OS | Open MPI |
 |---|---|---|---|---|
-| Single-machine sweep (`results.csv`, `plots/`) | Apple M5 MacBook Air, 16 GB | 10 (4 performance + 6 efficiency) | macOS 26.5.1, Apple clang 15.0, Python 3.14 | 5.0.11 |
-| Multi-machine run, launch PC (`DESKTOP-O344P93`) | Intel Core i5-8350U | 4 cores / 8 threads | Windows 11 + WSL2 Ubuntu 26.04 | 5.0.10 |
-| Multi-machine run, worker PC (`Arfah`) | Intel Core i7-11850H | 8 cores / 16 threads | Windows 11 + WSL2 Ubuntu 26.04 | 5.0.10 |
+| PC 1 (`DESKTOP-O344P93`): single-machine sweep (`results.csv`, `plots/`) and launch PC of the multi-machine run | Intel Core i5-8350U | 4 cores / 8 threads | Windows 11 + WSL2 Ubuntu 26.04, gcc 15.2 | 5.0.10 |
+| PC 2 (`Arfah`): worker PC of the multi-machine run | Intel Core i7-11850H | 8 cores / 16 threads | Windows 11 + WSL2 Ubuntu 26.04 | 5.0.10 |
 
 The multi-machine run used the two Windows PCs on the same home Wi-Fi, 4 slots each
 (`cluster/hostfile`). Its log is `cluster/run_log_20261222_232205.txt` and its raw timings
@@ -68,8 +67,7 @@ p = 3 checks a split where the rows don't divide evenly.
   These numbers go to `outputs/analysis.csv` and `plots/d_time_breakdown.png`.
 - `--oversubscribe` is added only when p is larger than the number of cores (hardware
   threads). Those runs are marked in `outputs/raw_runs.csv` and noted under the plots. On
-  PC 1 (8 hardware threads) that is p = 10, 12 and 16; the Mac sweep (p <= 8, 10 cores)
-  needed none.
+  PC 1 (8 hardware threads) that is p = 10, 12 and 16.
 - Parallel overhead is reported as T_o = p * T_parallel - T_serial (total), and
   T_parallel - T_serial / p per process (`outputs/analysis.csv`, `plots/e_overhead.png`).
 
@@ -82,8 +80,7 @@ p = 3 checks a split where the rows don't divide evenly.
 | Multi-machine | 1,000,000 | 2, 4, 8 across the PCs in the hostfile |
 
 The sweep goes past the number of cores on purpose, to show where the speedup stops.
-On PC 1 it peaks at p = 8 (its hardware threads) and drops from p = 10 on (`results_pc/`).
-The Mac's `results.csv` and `plots/` come from an earlier sweep with p = 1, 2, 4, 8.
+On PC 1 it peaks at p = 8 (its hardware threads) and drops from p = 10 on.
 
 The real dataset has only 10,000 rows. The larger datasets are made by
 `scripts/generate_data.py`: it resamples the real standardized rows and adds small
@@ -125,8 +122,8 @@ run.sh                  one-command build + check + sweep + results + plots
 scripts/preprocess.py   AI4I CSV -> data/features.csv, data/labels.csv
 scripts/generate_data.py   larger benchmark datasets
 scripts/make_results.py    raw timings -> results.csv, analysis.csv, plots
-results.csv, plots/     single-machine results (Mac), plus the 3 two-PC rows in results.csv
-results_pc/             single-machine results from PC 1
+results.csv, plots/     PC 1 single-machine results, plus the 3 two-PC rows (machines = 2)
+results_pc/             PC 1 raw timings (raw_runs.csv) and analysis.csv
 cluster/                the two-PC run: hostfile, log, raw and summary timings, SETUP.md
 report.pdf              the report
 ```
