@@ -91,27 +91,29 @@ ssh PC2-IP hostname       # type "yes" once; must print PC 2's name, no password
 
 **A2. Hostfile.** `nano /opt/mpi-industrial-monitoring/cluster/hostfile` and make it:
 ```
-MY-IP slots=4
-PC2-IP slots=4
+MY-IP slots=8
+PC2-IP slots=8
 ```
 Your IP first (from `hostname -I`). Set PC 2's slots to its core count.
 
-**A3. Smoke test, then the real run.** Replace `192.168.0.0/24` with your network (the
+**A3. Smoke test, then the real run.** Replace `192.168.1.0/24` with your network (the
 first three numbers of both IPs, then `.0/24`). This `MPIRUN_ARGS` replaces the one-PC
 setting from `~/.bashrc`, which turns network transport off.
 ```bash
 cd /opt/mpi-industrial-monitoring
-export MPIRUN_ARGS="--mca btl_tcp_if_include 192.168.0.0/24 --mca btl_tcp_disable_family 6"
+export MPIRUN_ARGS="--mca btl_tcp_if_include 192.168.1.0/24 --mca btl_tcp_disable_family 6"
 mpirun --hostfile cluster/hostfile --map-by node $MPIRUN_ARGS -np 2 hostname    # two different names
-CLUSTER_PROCS="2 4 8" ./run.sh cluster cluster/hostfile
+CLUSTER_PROCS="2 4 8 12 16" ./run.sh cluster cluster/hostfile
 ```
 `btl_tcp_disable_family 6` is needed on PC 1: its WSL network (fallback
 "consomme" mode, because mirrored mode fails on that PC) also has an IPv6 address
 that the other laptop can't reach, and without this flag MPI picks it and the run
 fails with "processes cannot reach each other".
 
-Tested 2026-12-22 on a home Wi-Fi: PC 1 `192.168.0.111`, PC 2
-(`habib@Arfah`) `192.168.0.113`, `~/.ssh/config` has `Host arfah`.
+Tested 2026-12-25 on a home Wi-Fi: PC 1 `192.168.1.111`, PC 2
+(`habib@Arfah`) `192.168.1.116`, `~/.ssh/config` has `Host arfah` with that IP and
+`User habib`. If PC 2's IP changes, update `~/.ssh/config` too: otherwise mpirun logs in
+with the wrong user name and hangs without an error.
 
 The log is saved to `cluster/run_log_<date>_<time>.txt`, which is the evidence for the
 mark. Both PCs must be on the same Wi-Fi. University Wi-Fi often blocks PC-to-PC

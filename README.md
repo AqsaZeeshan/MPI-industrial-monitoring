@@ -10,14 +10,15 @@ AI4I 2020 Predictive Maintenance dataset. Problem 5 of the semester project.
 | PC 1 (`DESKTOP-O344P93`): single-machine sweep (`results.csv`, `plots/`) and launch PC of the multi-machine run | Intel Core i5-8350U | 4 cores / 8 threads | Windows 11 + WSL2 Ubuntu 26.04, gcc 15.2 | 5.0.10 |
 | PC 2 (`Arfah`): worker PC of the multi-machine run | Intel Core i7-11850H | 8 cores / 16 threads | Windows 11 + WSL2 Ubuntu 26.04 | 5.0.10 |
 
-The multi-machine run used the two Windows PCs on the same home Wi-Fi, 4 slots each
-(`cluster/hostfile`). Its log is `cluster/run_log_20261222_232205.txt` and its raw timings
+The multi-machine run used the two Windows PCs on the same home Wi-Fi, 8 slots each
+(`cluster/hostfile`), with p = 2, 4, 8, 12 and 16. Its log is `cluster/run_log_20261225_002326.txt` and its raw timings
 are `cluster/raw_cluster.csv`. Its speedup is measured against the launch PC's own serial
 time. Step-by-step setup for these two PCs: [cluster/SETUP.md](cluster/SETUP.md). Everything from this run is in `cluster/` (see [cluster/README.md](cluster/README.md)).
 The exact command used (on the launch PC, in `/opt/mpi-industrial-monitoring`):
 
 ```bash
-MPIRUN_ARGS="--mca btl_tcp_if_include 192.168.0.0/24 --mca btl_tcp_disable_family 6" \
+CLUSTER_PROCS="2 4 8 12 16" \
+MPIRUN_ARGS="--mca btl_tcp_if_include 192.168.1.0/24 --mca btl_tcp_disable_family 6" \
   ./run.sh cluster cluster/hostfile
 ```
 
@@ -77,7 +78,7 @@ p = 3 checks a split where the rows don't divide evenly.
 |---|---|---|
 | Strong scaling | 10,000 (real data) and 1,000,000 (fixed) | 1, 2, 4, 6, 8, 10, 12, 16 |
 | Weak scaling | 250,000 rows per process: 250k up to 4M | 1, 2, 4, 6, 8, 10, 12, 16 |
-| Multi-machine | 1,000,000 | 2, 4, 8 across the PCs in the hostfile |
+| Multi-machine | 1,000,000 | 2, 4, 8, 12, 16 across the two PCs (`CLUSTER_PROCS`, default 2 4 8) |
 
 The sweep goes past the number of cores on purpose, to show where the speedup stops.
 On PC 1 it peaks at p = 8 (its hardware threads) and drops from p = 10 on.
@@ -122,7 +123,7 @@ run.sh                  one-command build + check + sweep + results + plots
 scripts/preprocess.py   AI4I CSV -> data/features.csv, data/labels.csv
 scripts/generate_data.py   larger benchmark datasets
 scripts/make_results.py    raw timings -> results.csv, analysis.csv, plots
-results.csv, plots/     PC 1 single-machine results, plus the 3 two-PC rows (machines = 2)
+results.csv, plots/     PC 1 single-machine results, plus the 5 two-PC rows (machines = 2)
 results_pc/             PC 1 raw timings (raw_runs.csv) and analysis.csv
 cluster/                the two-PC run: hostfile, log, raw and summary timings, SETUP.md
 report.pdf              the report

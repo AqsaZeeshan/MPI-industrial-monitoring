@@ -1,8 +1,8 @@
-Multi-machine run, Tue Dec 22 23:22:05 PKT 2026
+Multi-machine run, Fri Dec 25 00:23:26 PKT 2026
 Launched from: DESKTOP-O344P93
 Hostfile (cluster/hostfile):
-192.168.0.111 slots=4
-192.168.0.113 slots=4
+192.168.1.111 slots=8
+192.168.1.116 slots=8
 mpirun: mpirun (Open MPI) 5.0.10
 
 
@@ -70,10 +70,10 @@ Final centroids (standardized units):
   2           4014   -0.8708   -0.8523   -0.3606    0.3288   -0.0515
 
 Timing:
-  Read data:  0.013141 s (rank 0, not included below)
-  Clustering: 0.424549 s (scatter + iterations + final pass + gather)
-    computation   per rank: avg 0.003362 s, max 0.004461 s (imbalance max/avg = 1.327)
-    communication per rank: avg 0.418285 s, max 0.418807 s
+  Read data:  0.032100 s (rank 0, not included below)
+  Clustering: 0.458090 s (scatter + iterations + final pass + gather)
+    computation   per rank: avg 0.004897 s, max 0.006466 s (imbalance max/avg = 1.321)
+    communication per rank: avg 0.440295 s, max 0.447945 s
 
 Saved assignments to /opt/mpi-industrial-monitoring/outputs/parallel_assignments.csv
 Saved centroids to /opt/mpi-industrial-monitoring/outputs/parallel_centroids.csv
@@ -81,7 +81,7 @@ Saved centroids to /opt/mpi-industrial-monitoring/outputs/parallel_centroids.csv
 Correctness check vs /opt/mpi-industrial-monitoring/outputs/serial: 3 centroids (max |diff| = 4.850e-11, tolerance 1e-06), 10000 labels compared, 0 differ
 RESULT: MATCH
 
-TIMING,parallel,procs=2,machines=2,n=10000,k=3,iterations=36,wcss=28305.684504,time=0.424549,comp_avg=0.003362,comp_max=0.004461,comm_avg=0.418285,comm_max=0.418807,check=MATCH
+TIMING,parallel,procs=2,machines=2,n=10000,k=3,iterations=36,wcss=28305.684504,time=0.458090,comp_avg=0.004897,comp_max=0.006466,comm_avg=0.440295,comm_max=0.447945,check=MATCH
 MPI K-means
   Processes:      4 on 2 machine(s)
     rank 0 on DESKTOP-O344P93
@@ -147,10 +147,10 @@ Final centroids (standardized units):
   2           4014   -0.8708   -0.8523   -0.3606    0.3288   -0.0515
 
 Timing:
-  Read data:  0.013549 s (rank 0, not included below)
-  Clustering: 1.221740 s (scatter + iterations + final pass + gather)
-    computation   per rank: avg 0.001607 s, max 0.001737 s (imbalance max/avg = 1.081)
-    communication per rank: avg 1.212965 s, max 1.220134 s
+  Read data:  0.037369 s (rank 0, not included below)
+  Clustering: 1.086033 s (scatter + iterations + final pass + gather)
+    computation   per rank: avg 0.002796 s, max 0.002892 s (imbalance max/avg = 1.034)
+    communication per rank: avg 1.078215 s, max 1.083075 s
 
 Saved assignments to /opt/mpi-industrial-monitoring/outputs/parallel_assignments.csv
 Saved centroids to /opt/mpi-industrial-monitoring/outputs/parallel_centroids.csv
@@ -158,7 +158,7 @@ Saved centroids to /opt/mpi-industrial-monitoring/outputs/parallel_centroids.csv
 Correctness check vs /opt/mpi-industrial-monitoring/outputs/serial: 3 centroids (max |diff| = 4.850e-11, tolerance 1e-06), 10000 labels compared, 0 differ
 RESULT: MATCH
 
-TIMING,parallel,procs=4,machines=2,n=10000,k=3,iterations=36,wcss=28305.684504,time=1.221740,comp_avg=0.001607,comp_max=0.001737,comm_avg=1.212965,comm_max=1.220134,check=MATCH
+TIMING,parallel,procs=4,machines=2,n=10000,k=3,iterations=36,wcss=28305.684504,time=1.086033,comp_avg=0.002796,comp_max=0.002892,comm_avg=1.078215,comm_max=1.083075,check=MATCH
 MPI K-means
   Processes:      8 on 2 machine(s)
     rank 0 on DESKTOP-O344P93
@@ -228,10 +228,10 @@ Final centroids (standardized units):
   2           4014   -0.8708   -0.8523   -0.3606    0.3288   -0.0515
 
 Timing:
-  Read data:  0.015033 s (rank 0, not included below)
-  Clustering: 0.657558 s (scatter + iterations + final pass + gather)
-    computation   per rank: avg 0.001533 s, max 0.001727 s (imbalance max/avg = 1.127)
-    communication per rank: avg 0.651202 s, max 0.656122 s
+  Read data:  0.025877 s (rank 0, not included below)
+  Clustering: 1.121694 s (scatter + iterations + final pass + gather)
+    computation   per rank: avg 0.001641 s, max 0.001868 s (imbalance max/avg = 1.138)
+    communication per rank: avg 1.114596 s, max 1.119060 s
 
 Saved assignments to /opt/mpi-industrial-monitoring/outputs/parallel_assignments.csv
 Saved centroids to /opt/mpi-industrial-monitoring/outputs/parallel_centroids.csv
@@ -239,18 +239,198 @@ Saved centroids to /opt/mpi-industrial-monitoring/outputs/parallel_centroids.csv
 Correctness check vs /opt/mpi-industrial-monitoring/outputs/serial: 3 centroids (max |diff| = 4.850e-11, tolerance 1e-06), 10000 labels compared, 0 differ
 RESULT: MATCH
 
-TIMING,parallel,procs=8,machines=2,n=10000,k=3,iterations=36,wcss=28305.684504,time=0.657558,comp_avg=0.001533,comp_max=0.001727,comm_avg=0.651202,comm_max=0.656122,check=MATCH
+TIMING,parallel,procs=8,machines=2,n=10000,k=3,iterations=36,wcss=28305.684504,time=1.121694,comp_avg=0.001641,comp_max=0.001868,comm_avg=1.114596,comm_max=1.119060,check=MATCH
+MPI K-means
+  Processes:      12 on 2 machine(s)
+    rank 0 on DESKTOP-O344P93
+    rank 1 on Arfah
+    rank 2 on DESKTOP-O344P93
+    rank 3 on Arfah
+    rank 4 on DESKTOP-O344P93
+    rank 5 on Arfah
+    rank 6 on DESKTOP-O344P93
+    rank 7 on Arfah
+    rank 8 on DESKTOP-O344P93
+    rank 9 on Arfah
+    rank 10 on DESKTOP-O344P93
+    rank 11 on Arfah
+  Input:          /opt/mpi-industrial-monitoring/data/features.csv
+  Observations:   10000
+  Features:       5
+  K:              3
+  Max iterations: 300
+  Tolerance:      1e-06
 
-==> Timed runs across machines: n = 1000000, p = 2 4 8, 3 runs each
-  serial    n=1000000 rep=1 time=0.294518s
-  serial    n=1000000 rep=2 time=0.316852s
-  serial    n=1000000 rep=3 time=0.313220s
-  parallel  n=1000000 p=2 machines=2 rep=1 time=8.511876s  MATCH
-  parallel  n=1000000 p=2 machines=2 rep=2 time=6.832202s  MATCH
-  parallel  n=1000000 p=2 machines=2 rep=3 time=18.985086s  MATCH
-  parallel  n=1000000 p=4 machines=2 rep=1 time=13.812743s  MATCH
-  parallel  n=1000000 p=4 machines=2 rep=2 time=14.653819s  MATCH
-  parallel  n=1000000 p=4 machines=2 rep=3 time=16.273092s  MATCH
-  parallel  n=1000000 p=8 machines=2 rep=1 time=13.483689s  MATCH
-  parallel  n=1000000 p=8 machines=2 rep=2 time=16.563420s  MATCH
-  parallel  n=1000000 p=8 machines=2 rep=3 time=11.885639s  MATCH
+Initial centroids (observation k*n/K):
+  C0:  -0.9524  -0.9474   0.0682   0.2822  -1.6960
+  C1:   0.7975   0.5355  -1.0920   0.9543   0.5035
+  C2:   0.6475   0.2659  -0.6960   1.1449   1.4304
+
+  Iteration   1:  10000 points changed, max centroid shift^2 = 2.096e+00
+  Iteration   2:   1168 points changed, max centroid shift^2 = 4.852e-02
+  Iteration   3:    434 points changed, max centroid shift^2 = 1.847e-02
+  Iteration   4:    409 points changed, max centroid shift^2 = 2.660e-02
+  Iteration   5:    450 points changed, max centroid shift^2 = 4.754e-02
+  Iteration   6:    541 points changed, max centroid shift^2 = 6.672e-02
+  Iteration   7:    524 points changed, max centroid shift^2 = 5.615e-02
+  Iteration   8:    554 points changed, max centroid shift^2 = 4.497e-02
+  Iteration   9:    547 points changed, max centroid shift^2 = 4.796e-02
+  Iteration  10:    501 points changed, max centroid shift^2 = 4.622e-02
+  Iteration  11:    458 points changed, max centroid shift^2 = 3.572e-02
+  Iteration  12:    429 points changed, max centroid shift^2 = 3.139e-02
+  Iteration  13:    398 points changed, max centroid shift^2 = 3.167e-02
+  Iteration  14:    309 points changed, max centroid shift^2 = 2.299e-02
+  Iteration  15:    256 points changed, max centroid shift^2 = 1.515e-02
+  Iteration  16:    209 points changed, max centroid shift^2 = 1.076e-02
+  Iteration  17:    142 points changed, max centroid shift^2 = 5.316e-03
+  Iteration  18:    107 points changed, max centroid shift^2 = 3.138e-03
+  Iteration  19:     69 points changed, max centroid shift^2 = 9.283e-04
+  Iteration  20:     45 points changed, max centroid shift^2 = 3.852e-04
+  Iteration  21:     30 points changed, max centroid shift^2 = 1.647e-04
+  Iteration  22:     18 points changed, max centroid shift^2 = 9.845e-05
+  Iteration  23:      8 points changed, max centroid shift^2 = 1.982e-05
+  Iteration  24:      9 points changed, max centroid shift^2 = 1.831e-05
+  Iteration  25:      4 points changed, max centroid shift^2 = 1.540e-06
+  Iteration  26:      6 points changed, max centroid shift^2 = 5.700e-06
+  Iteration  27:      4 points changed, max centroid shift^2 = 2.696e-06
+  Iteration  28:      2 points changed, max centroid shift^2 = 2.702e-06
+  Iteration  29:      4 points changed, max centroid shift^2 = 1.263e-05
+  Iteration  30:      2 points changed, max centroid shift^2 = 2.437e-06
+  Iteration  31:      6 points changed, max centroid shift^2 = 8.307e-06
+  Iteration  32:      4 points changed, max centroid shift^2 = 1.830e-06
+  Iteration  33:      4 points changed, max centroid shift^2 = 2.751e-06
+  Iteration  34:      1 points changed, max centroid shift^2 = 1.064e-06
+  Iteration  35:      2 points changed, max centroid shift^2 = 2.328e-06
+  Iteration  36:      1 points changed, max centroid shift^2 = 1.872e-07
+
+Converged after 36 iteration(s) (centroid shift below tolerance)
+WCSS: 28305.684504
+
+Final centroids (standardized units):
+  Cluster     Size   AirTemp  ProcTemp       RPM    Torque  ToolWear
+  0           2055    0.0579    0.0656    1.4410   -1.3451    0.0294
+  1           3931    0.8589    0.8360   -0.3850    0.3675    0.0372
+  2           4014   -0.8708   -0.8523   -0.3606    0.3288   -0.0515
+
+Timing:
+  Read data:  0.044623 s (rank 0, not included below)
+  Clustering: 1.074007 s (scatter + iterations + final pass + gather)
+    computation   per rank: avg 0.001731 s, max 0.002135 s (imbalance max/avg = 1.233)
+    communication per rank: avg 1.060206 s, max 1.064307 s
+
+Saved assignments to /opt/mpi-industrial-monitoring/outputs/parallel_assignments.csv
+Saved centroids to /opt/mpi-industrial-monitoring/outputs/parallel_centroids.csv
+
+Correctness check vs /opt/mpi-industrial-monitoring/outputs/serial: 3 centroids (max |diff| = 4.851e-11, tolerance 1e-06), 10000 labels compared, 0 differ
+RESULT: MATCH
+
+TIMING,parallel,procs=12,machines=2,n=10000,k=3,iterations=36,wcss=28305.684504,time=1.074007,comp_avg=0.001731,comp_max=0.002135,comm_avg=1.060206,comm_max=1.064307,check=MATCH
+MPI K-means
+  Processes:      16 on 2 machine(s)
+    rank 0 on DESKTOP-O344P93
+    rank 1 on Arfah
+    rank 2 on DESKTOP-O344P93
+    rank 3 on Arfah
+    rank 4 on DESKTOP-O344P93
+    rank 5 on Arfah
+    rank 6 on DESKTOP-O344P93
+    rank 7 on Arfah
+    rank 8 on DESKTOP-O344P93
+    rank 9 on Arfah
+    rank 10 on DESKTOP-O344P93
+    rank 11 on Arfah
+    rank 12 on DESKTOP-O344P93
+    rank 13 on Arfah
+    rank 14 on DESKTOP-O344P93
+    rank 15 on Arfah
+  Input:          /opt/mpi-industrial-monitoring/data/features.csv
+  Observations:   10000
+  Features:       5
+  K:              3
+  Max iterations: 300
+  Tolerance:      1e-06
+
+Initial centroids (observation k*n/K):
+  C0:  -0.9524  -0.9474   0.0682   0.2822  -1.6960
+  C1:   0.7975   0.5355  -1.0920   0.9543   0.5035
+  C2:   0.6475   0.2659  -0.6960   1.1449   1.4304
+
+  Iteration   1:  10000 points changed, max centroid shift^2 = 2.096e+00
+  Iteration   2:   1168 points changed, max centroid shift^2 = 4.852e-02
+  Iteration   3:    434 points changed, max centroid shift^2 = 1.847e-02
+  Iteration   4:    409 points changed, max centroid shift^2 = 2.660e-02
+  Iteration   5:    450 points changed, max centroid shift^2 = 4.754e-02
+  Iteration   6:    541 points changed, max centroid shift^2 = 6.672e-02
+  Iteration   7:    524 points changed, max centroid shift^2 = 5.615e-02
+  Iteration   8:    554 points changed, max centroid shift^2 = 4.497e-02
+  Iteration   9:    547 points changed, max centroid shift^2 = 4.796e-02
+  Iteration  10:    501 points changed, max centroid shift^2 = 4.622e-02
+  Iteration  11:    458 points changed, max centroid shift^2 = 3.572e-02
+  Iteration  12:    429 points changed, max centroid shift^2 = 3.139e-02
+  Iteration  13:    398 points changed, max centroid shift^2 = 3.167e-02
+  Iteration  14:    309 points changed, max centroid shift^2 = 2.299e-02
+  Iteration  15:    256 points changed, max centroid shift^2 = 1.515e-02
+  Iteration  16:    209 points changed, max centroid shift^2 = 1.076e-02
+  Iteration  17:    142 points changed, max centroid shift^2 = 5.316e-03
+  Iteration  18:    107 points changed, max centroid shift^2 = 3.138e-03
+  Iteration  19:     69 points changed, max centroid shift^2 = 9.283e-04
+  Iteration  20:     45 points changed, max centroid shift^2 = 3.852e-04
+  Iteration  21:     30 points changed, max centroid shift^2 = 1.647e-04
+  Iteration  22:     18 points changed, max centroid shift^2 = 9.845e-05
+  Iteration  23:      8 points changed, max centroid shift^2 = 1.982e-05
+  Iteration  24:      9 points changed, max centroid shift^2 = 1.831e-05
+  Iteration  25:      4 points changed, max centroid shift^2 = 1.540e-06
+  Iteration  26:      6 points changed, max centroid shift^2 = 5.700e-06
+  Iteration  27:      4 points changed, max centroid shift^2 = 2.696e-06
+  Iteration  28:      2 points changed, max centroid shift^2 = 2.702e-06
+  Iteration  29:      4 points changed, max centroid shift^2 = 1.263e-05
+  Iteration  30:      2 points changed, max centroid shift^2 = 2.437e-06
+  Iteration  31:      6 points changed, max centroid shift^2 = 8.307e-06
+  Iteration  32:      4 points changed, max centroid shift^2 = 1.830e-06
+  Iteration  33:      4 points changed, max centroid shift^2 = 2.751e-06
+  Iteration  34:      1 points changed, max centroid shift^2 = 1.064e-06
+  Iteration  35:      2 points changed, max centroid shift^2 = 2.328e-06
+  Iteration  36:      1 points changed, max centroid shift^2 = 1.872e-07
+
+Converged after 36 iteration(s) (centroid shift below tolerance)
+WCSS: 28305.684504
+
+Final centroids (standardized units):
+  Cluster     Size   AirTemp  ProcTemp       RPM    Torque  ToolWear
+  0           2055    0.0579    0.0656    1.4410   -1.3451    0.0294
+  1           3931    0.8589    0.8360   -0.3850    0.3675    0.0372
+  2           4014   -0.8708   -0.8523   -0.3606    0.3288   -0.0515
+
+Timing:
+  Read data:  0.034167 s (rank 0, not included below)
+  Clustering: 1.625620 s (scatter + iterations + final pass + gather)
+    computation   per rank: avg 0.001916 s, max 0.005196 s (imbalance max/avg = 2.712)
+    communication per rank: avg 1.613253 s, max 1.617911 s
+
+Saved assignments to /opt/mpi-industrial-monitoring/outputs/parallel_assignments.csv
+Saved centroids to /opt/mpi-industrial-monitoring/outputs/parallel_centroids.csv
+
+Correctness check vs /opt/mpi-industrial-monitoring/outputs/serial: 3 centroids (max |diff| = 4.851e-11, tolerance 1e-06), 10000 labels compared, 0 differ
+RESULT: MATCH
+
+TIMING,parallel,procs=16,machines=2,n=10000,k=3,iterations=36,wcss=28305.684504,time=1.625620,comp_avg=0.001916,comp_max=0.005196,comm_avg=1.613253,comm_max=1.617911,check=MATCH
+
+==> Timed runs across machines: n = 1000000, p = 2 4 8 12 16, 3 runs each
+  serial    n=1000000 rep=1 time=0.356063s
+  serial    n=1000000 rep=2 time=0.298907s
+  serial    n=1000000 rep=3 time=0.331647s
+  parallel  n=1000000 p=2 machines=2 rep=1 time=6.505267s  MATCH
+  parallel  n=1000000 p=2 machines=2 rep=2 time=6.162019s  MATCH
+  parallel  n=1000000 p=2 machines=2 rep=3 time=4.145246s  MATCH
+  parallel  n=1000000 p=4 machines=2 rep=1 time=4.077637s  MATCH
+  parallel  n=1000000 p=4 machines=2 rep=2 time=5.390295s  MATCH
+  parallel  n=1000000 p=4 machines=2 rep=3 time=6.050827s  MATCH
+  parallel  n=1000000 p=8 machines=2 rep=1 time=4.439451s  MATCH
+  parallel  n=1000000 p=8 machines=2 rep=2 time=4.363854s  MATCH
+  parallel  n=1000000 p=8 machines=2 rep=3 time=4.420575s  MATCH
+  parallel  n=1000000 p=12 machines=2 rep=1 time=4.805557s  MATCH
+  parallel  n=1000000 p=12 machines=2 rep=2 time=5.912573s  MATCH
+  parallel  n=1000000 p=12 machines=2 rep=3 time=15.487350s  MATCH
+  parallel  n=1000000 p=16 machines=2 rep=1 time=6.853078s  MATCH
+  parallel  n=1000000 p=16 machines=2 rep=2 time=7.427735s  MATCH
+  parallel  n=1000000 p=16 machines=2 rep=3 time=7.156308s  MATCH
