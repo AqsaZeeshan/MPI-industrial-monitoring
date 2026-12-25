@@ -10,7 +10,6 @@ results of PC 1 (`results.csv`, `plots/` and `results_pc/`).
 | `run_log_20261225_002326.txt` | Full log: both hostnames, `RESULT: MATCH` at p = 2, 4, 8, 12, 16, and the 15 timed runs |
 | `raw_cluster.csv` | One row per timed run (3 serial + 15 parallel), as written by `./run.sh cluster` |
 | `results_cluster.csv` | Median of 3 per process count: speedup, efficiency, communication share, load imbalance, overhead |
-| `SETUP.md` | Step-by-step setup for the two Windows PCs (WSL2 Ubuntu 26.04, Open MPI 5.0.10) |
 
 Command used, on the launch PC in `/opt/mpi-industrial-monitoring`:
 

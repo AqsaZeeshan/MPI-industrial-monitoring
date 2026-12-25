@@ -13,7 +13,7 @@ AI4I 2020 Predictive Maintenance dataset. Problem 5 of the semester project.
 The multi-machine run used the two Windows PCs on the same home Wi-Fi, 8 slots each
 (`cluster/hostfile`), with p = 2, 4, 8, 12 and 16. Its log is `cluster/run_log_20261225_002326.txt` and its raw timings
 are `cluster/raw_cluster.csv`. Its speedup is measured against the launch PC's own serial
-time. Step-by-step setup for these two PCs: [cluster/SETUP.md](cluster/SETUP.md). Everything from this run is in `cluster/` (see [cluster/README.md](cluster/README.md)).
+time. Everything from this run is in `cluster/` (see [cluster/README.md](cluster/README.md)).
 The exact command used (on the launch PC, in `/opt/mpi-industrial-monitoring`):
 
 ```bash
@@ -31,7 +31,7 @@ matplotlib (`python3 -m pip install matplotlib`).
 ./run.sh            # everything: build, correctness check, strong + weak scaling sweep,
                     # results.csv and plots/  (about 1-2 minutes)
 ./run.sh check      # build + correctness check only (use this in the live demo)
-./run.sh cluster cluster/hostfile    # multi-machine run, see cluster/SETUP.md
+./run.sh cluster cluster/hostfile    # multi-machine run, see "Multi-machine run" below
 ```
 
 Settings can be changed on the command line, for example `REPS=5 PROCS="1 2 4" ./run.sh`.
@@ -106,13 +106,22 @@ The real 10,000 rows use the normal stopping rule (tolerance 1e-6, at most 300 i
 
 ## Multi-machine run
 
-Full steps are in [cluster/SETUP.md](cluster/SETUP.md). The short version:
+Requirements: every machine has the same Open MPI version (5.0.10 here) and the project
+built at the same absolute path (`/opt/mpi-industrial-monitoring`), the launch machine can
+`ssh` to the others without a password (if the user name differs, map it in
+`~/.ssh/config`), and all machines are on the same network.
 
 ```bash
 cp cluster/hostfile.example cluster/hostfile      # put in your machines' IPs
-mpirun --hostfile cluster/hostfile --map-by node -np 2 hostname     # smoke test
-MPIRUN_ARGS="--mca btl_tcp_if_include 192.168.1.0/24" ./run.sh cluster cluster/hostfile
+mpirun --hostfile cluster/hostfile --map-by node -np 2 \
+  --mca btl_tcp_if_include 192.168.1.0/24 --mca btl_tcp_disable_family 6 hostname   # smoke test
+CLUSTER_PROCS="2 4 8 12 16" \
+MPIRUN_ARGS="--mca btl_tcp_if_include 192.168.1.0/24 --mca btl_tcp_disable_family 6" \
+  ./run.sh cluster cluster/hostfile
 ```
+
+`btl_tcp_if_include` keeps MPI on the shared network and `btl_tcp_disable_family 6`
+turns off IPv6, which WSL exposes but the other machine cannot reach.
 
 ## Layout
 
@@ -125,6 +134,6 @@ scripts/generate_data.py   larger benchmark datasets
 scripts/make_results.py    raw timings -> results.csv, analysis.csv, plots
 results.csv, plots/     PC 1 single-machine results, plus the 5 two-PC rows (machines = 2)
 results_pc/             PC 1 raw timings (raw_runs.csv) and analysis.csv
-cluster/                the two-PC run: hostfile, log, raw and summary timings, SETUP.md
+cluster/                the two-PC run: hostfile, log, raw and summary timings
 report.pdf              the report
 ```
