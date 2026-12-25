@@ -13,7 +13,7 @@ AI4I 2020 Predictive Maintenance dataset. Problem 5 of the semester project.
 The multi-machine run used the two Windows PCs on the same home Wi-Fi, 8 slots each
 (`cluster/hostfile`), with p = 2, 4, 8, 12 and 16. Its log is `cluster/run_log_20261225_002326.txt` and its raw timings
 are `cluster/raw_cluster.csv`. Its speedup is measured against the launch PC's own serial
-time. Everything from this run is in `cluster/` (see [cluster/README.md](cluster/README.md)).
+time. Everything from this run is in `cluster/` (see `cluster/README.md`).
 The exact command used (on the launch PC, in `/opt/mpi-industrial-monitoring`):
 
 ```bash
