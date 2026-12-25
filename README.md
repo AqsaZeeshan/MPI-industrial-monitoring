@@ -1,7 +1,10 @@
 # Parallel Industrial Machine Condition Monitoring: K-means with MPI
 
 Serial and MPI-parallel K-means (K = 3) on the 5 standardized sensor features of the
-AI4I 2020 Predictive Maintenance dataset. Problem 5 of the semester project.
+AI4I 2020 Predictive Maintenance dataset (S. Matzka, UCI Machine Learning Repository,
+2020), included as `data/ai4i2020.csv`. Problem 5 of the semester project. All code is our
+group's own; it uses only MPI and the C and Python standard libraries (plus matplotlib
+for the plots).
 
 ## Machines used
 
