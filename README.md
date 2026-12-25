@@ -102,8 +102,8 @@ The real 10,000 rows use the normal stopping rule (tolerance 1e-6, at most 300 i
 | `plots/a_speedup_vs_processes.png` | (a) speedup vs. processes |
 | `plots/b_efficiency_vs_processes.png` | (b) efficiency vs. processes |
 | `plots/c_strong_vs_weak_scaling.png` | (c) strong vs. weak scaling efficiency |
-| `plots/d_time_breakdown.png` | extra: computation vs. communication time |
-| `plots/e_overhead.png` | extra: parallel overhead vs. processes |
+| `plots/d_time_breakdown.png` | extra, made by run.sh: computation vs. communication time |
+| `plots/e_overhead.png` | extra, made by run.sh: parallel overhead vs. processes |
 | `outputs/logs/correctness.txt` | full output of the correctness check |
 | `cluster/run_log_*.txt` | multi-machine run logs (hostfile, rank-to-host placement, RESULT, timings) |
 
@@ -115,7 +115,7 @@ built at the same absolute path (`/opt/mpi-industrial-monitoring`), the launch m
 `~/.ssh/config`), and all machines are on the same network.
 
 ```bash
-cp cluster/hostfile.example cluster/hostfile      # put in your machines' IPs
+nano cluster/hostfile      # one line per machine: <IP> slots=<N>
 mpirun --hostfile cluster/hostfile --map-by node -np 2 \
   --mca btl_tcp_if_include 192.168.1.0/24 --mca btl_tcp_disable_family 6 hostname   # smoke test
 CLUSTER_PROCS="2 4 8 12 16" \

@@ -1,6 +1,0 @@
-# Open MPI hostfile: one line per machine.
-# Copy this file to cluster/hostfile and replace the addresses with your PCs' IPs.
-# Put the machine you launch from FIRST: rank 0 (which reads the data) runs there.
-# slots = how many MPI processes that machine may run (use its core count or fewer).
-192.168.1.10 slots=4    # this Mac (launch machine)
-192.168.1.11 slots=4    # teammate's machine

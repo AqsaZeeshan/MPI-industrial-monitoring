@@ -6,7 +6,6 @@ results of PC 1 (`results.csv`, `plots/` and `results_pc/`).
 | File | What it is |
 |---|---|
 | `hostfile` | The two machines used: `192.168.1.111` (launch PC `DESKTOP-O344P93`) and `192.168.1.116` (worker `Arfah`), 8 slots each |
-| `hostfile.example` | Template to copy when setting up other machines |
 | `run_log_20261225_002326.txt` | Full log: both hostnames, `RESULT: MATCH` at p = 2, 4, 8, 12, 16, and the 15 timed runs |
 | `raw_cluster.csv` | One row per timed run (3 serial + 15 parallel), as written by `./run.sh cluster` |
 | `results_cluster.csv` | Median of 3 per process count: speedup, efficiency, communication share, load imbalance, overhead |
