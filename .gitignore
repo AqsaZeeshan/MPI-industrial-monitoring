@@ -1,0 +1,30 @@
+# Compiled programs
+bin/
+
+# Generated data (rebuilt by preprocess.py / run.sh)
+data/features.csv
+data/labels.csv
+data/ai4i_dataset.zip
+data/benchmark/
+
+# Generated run output (results.csv, plots/ and cluster/ logs ARE tracked)
+outputs/
+
+# macOS files
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Temporary files
+*.tmp
+
+# Local environment files
+/{{pkgetc}}/
+.vscode/
+
+# Report source (only report.pdf is submitted)
+report/
